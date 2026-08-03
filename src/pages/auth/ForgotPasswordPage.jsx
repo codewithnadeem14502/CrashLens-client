@@ -7,10 +7,12 @@ export function ForgotPasswordPage() {
   return (
     <AuthLayout>
       <div className="tabs-root">
-        <p className="eyebrow">Reset password</p>
+        <p className="eyebrow">Change password</p>
         <h2>Update your password</h2>
         <p className="muted">
-          Enter the email on your account and choose a new password.
+          Confirm your current password, then choose a new one. If you've
+          forgotten it entirely, ask an admin in your organization to reset
+          it for you.
         </p>
         <ForgotPasswordForm />
         <Link className="text-button" to="/auth">

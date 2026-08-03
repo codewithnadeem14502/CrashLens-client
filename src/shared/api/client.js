@@ -29,6 +29,7 @@ const PUBLIC_AUTH_PATHS = [
   /^\/auth\/refresh-token$/,
   /^\/auth\/logout$/,
   /^\/auth\/update-password$/,
+  /^\/auth\/demo-login$/,
 ];
 
 function forceSignOut() {

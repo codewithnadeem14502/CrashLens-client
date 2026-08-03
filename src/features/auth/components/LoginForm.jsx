@@ -78,9 +78,9 @@ export function LoginForm() {
         <FiArrowRight />
       </button>
       <div className="login-help-row">
-        <span>Lost password?</span>
+        <span>Want to change your password?</span>
         <Link className="login-help-link" to="/auth/forgot-password">
-          Click forgot password
+          Update it here
         </Link>
       </div>
     </form>

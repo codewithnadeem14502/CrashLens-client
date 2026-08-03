@@ -1,53 +1,7 @@
-// Node/edge data for the HLD diagram. `kind` on an edge is "sync" (HTTP
-// request/response) or "async" (RabbitMQ publish/consume) - drives the
-// legend and the connector styling in WorkflowDiagram.jsx.
-
-export const MAIN_FLOW = [
-  {
-    id: "sdk",
-    title: "App + crashlens SDK",
-    detail: "Third-party Node.js app; captureException/captureMessage or the Express error handler.",
-  },
-  {
-    id: "gateway",
-    title: "API Gateway :3000",
-    detail: "Rewrites /v1/* to /api/*; verifies JWTs (except ingestion & auth-bootstrap routes) and rate-limits every route.",
-  },
-  {
-    id: "event",
-    title: "Event Service :3003",
-    detail: "Validates the DSN against a local cache, accepts the event, then publishes it - no synchronous work beyond that.",
-  },
-  {
-    id: "broker",
-    title: "RabbitMQ - crashlens.events",
-    detail: "Topic exchange. event.ingested routes to worker-service.",
-  },
-  {
-    id: "worker",
-    title: "Worker Service :3004",
-    detail: "Dedupes, fingerprints, and classifies the event, then publishes an occurrence.",
-  },
-  {
-    id: "issue",
-    title: "Issue Service :3005",
-    detail: "Groups the occurrence into an Issue by fingerprint, persists to MongoDB.",
-  },
-  {
-    id: "client",
-    title: "crashLens-client",
-    detail: "Queries /v1/issues/* (via the gateway) to render the dashboard.",
-  },
-];
-
-export const MAIN_EDGES = [
-  { from: "sdk", to: "gateway", kind: "sync", label: "POST /v1/events (DSN auth)" },
-  { from: "gateway", to: "event", kind: "sync", label: "proxy -> /api/events" },
-  { from: "event", to: "broker", kind: "async", label: "publish event.ingested" },
-  { from: "broker", to: "worker", kind: "async", label: "consume" },
-  { from: "worker", to: "issue", kind: "async", label: "publish issue.occurrence.detected" },
-  { from: "issue", to: "client", kind: "sync", label: "GET /v1/issues/* (via gateway)" },
-];
+// Supporting-flow copy for the engineering page. The main-flow node/edge
+// data that used to live here became the Mermaid sources in diagrams.js -
+// the architecture + sequence diagrams are the single description of the
+// main path now.
 
 export const SUPPORTING_FLOWS = [
   {

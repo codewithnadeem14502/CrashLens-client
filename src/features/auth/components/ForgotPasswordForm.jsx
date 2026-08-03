@@ -9,6 +9,7 @@ import { PasswordField } from "../../../shared/ui/PasswordField";
 
 const initialForm = {
   email: "",
+  currentPassword: "",
   newPassword: "",
   confirmPassword: "",
 };
@@ -39,6 +40,7 @@ export function ForgotPasswordForm() {
     try {
       await updatePassword({
         email: form.email,
+        currentPassword: form.currentPassword,
         newPassword: form.newPassword,
       });
       notify({
@@ -66,6 +68,13 @@ export function ForgotPasswordForm() {
         value={form.email}
         onChange={update("email")}
         placeholder="admin@company.com"
+        required
+      />
+      <PasswordField
+        label="Current password"
+        value={form.currentPassword}
+        onChange={update("currentPassword")}
+        placeholder="Your existing password"
         required
       />
       <PasswordField

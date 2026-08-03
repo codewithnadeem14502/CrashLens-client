@@ -12,6 +12,7 @@ import {
   FiZap,
 } from "react-icons/fi";
 import { useAuth } from "../../shared/auth/useAuth";
+import { DemoLoginButton } from "../../features/auth/components/DemoLoginButton";
 import { LiveIssueStream } from "./LiveIssueStream";
 import { useScrollReveal } from "./useScrollReveal";
 
@@ -127,6 +128,9 @@ export function LandingPage() {
             CrashLens
           </span>
           <div className="landing-nav-actions">
+            <Link className="text-button" to="/engineering">
+              How it works
+            </Link>
             {!isAuthenticated && (
               <Link className="text-button" to="/auth">
                 Sign in
@@ -162,15 +166,12 @@ export function LandingPage() {
                 {ctaLabel}
                 <FiArrowRight />
               </Link>
-              {!isAuthenticated && (
-                <Link className="secondary-button" to="/auth">
-                  Sign in
-                </Link>
-              )}
+              {!isAuthenticated && <DemoLoginButton />}
             </div>
             <div className="landing-trust-row" aria-label="Getting started benefits">
               <span><FiCheckCircle /> One SDK install</span>
               <span><FiCheckCircle /> No credit card</span>
+              <span><FiCheckCircle /> Demo account, no sign-up</span>
             </div>
           </div>
 

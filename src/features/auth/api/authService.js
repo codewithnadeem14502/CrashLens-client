@@ -18,13 +18,25 @@ export async function login(input) {
   return data;
 }
 
-// No-auth endpoint - the DSN-style credential here is knowledge of the
-// account's own email, not a bearer token. Matches the gateway's public
-// auth allowlist (PATCH /v1/auth/update-password) and auth-service's Joi
-// schema, which accepts exactly { email, newPassword } and nothing else.
+// Credential-less entry into the shared read-only demo workspace. Returns
+// the same payload shape as login(), so persistSession() handles it
+// unchanged. Answers 404 on deployments where DEMO_LOGIN_ENABLED is off,
+// and 503 until the demo org has been provisioned.
+export async function demoLogin() {
+  const { data } = await apiClient.post("/auth/demo-login");
+  return data;
+}
+
+// Change-password, not a reset: `currentPassword` is the proof of identity
+// (auth-service verifies it against the stored hash), which is why this can
+// stay on the gateway's public auth allowlist without being an
+// account-takeover primitive. Sending exactly
+// { email, currentPassword, newPassword } - the Joi schema rejects
+// anything else.
 export async function updatePassword(input) {
   const { data } = await apiClient.patch("/auth/update-password", {
     email: input.email,
+    currentPassword: input.currentPassword,
     newPassword: input.newPassword,
   });
   return data;

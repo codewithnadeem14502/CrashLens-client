@@ -6,8 +6,20 @@ import { onSessionChange } from "./sessionEvents";
 import { AuthContext } from "./authContext";
 
 export function AuthProvider({ children }) {
-  const [session, setSession] = useState(() => loadSession());
+  const [session, setSession] = useState(() => {
+    const initialSession = loadSession();
+    // Applied during the initializer, not in an effect: effects run
+    // child-first, so any page component that fetches on mount would
+    // otherwise fire its request before this provider's effect had
+    // attached the bearer token, and get a 401 on first paint.
+    setAuthToken(initialSession?.accessToken);
+    return initialSession;
+  });
 
+  // Still mirrored in an effect for every *subsequent* session change that
+  // doesn't go through persistSession/signOut (e.g. the axios
+  // interceptor's silent refresh, below). Setting the same value twice is
+  // a no-op.
   useEffect(() => {
     setAuthToken(session?.accessToken);
   }, [session]);
@@ -29,6 +41,11 @@ export function AuthProvider({ children }) {
       persistSession(payload) {
         const nextSession = buildSession(payload);
         saveSession(nextSession);
+        // Synchronously, before the caller navigates: the destination
+        // page's own mount-time fetches run before this provider's effect
+        // does (effects fire child-first), so waiting for the effect
+        // means the first request on the new route goes out unauthorized.
+        setAuthToken(nextSession.accessToken);
         setSession(nextSession);
       },
       signOut() {

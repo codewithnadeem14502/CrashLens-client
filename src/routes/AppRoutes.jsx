@@ -141,8 +141,15 @@ export function AppRoutes() {
         }
       />
       {/* Public reference page - deliberately not wrapped in ProtectedRoute,
-          see EngineeringPage.jsx's own header comment. */}
-      <Route path="/workspace/engineering" element={<EngineeringPage />} />
+          see EngineeringPage.jsx's own header comment. Lives outside the
+          /workspace prefix (and outside the sidebar) so it's reachable by
+          URL with no session at all. */}
+      <Route path="/engineering" element={<EngineeringPage />} />
+      {/* Old sidebar-era URL - keep it working for bookmarks/links. */}
+      <Route
+        path="/workspace/engineering"
+        element={<Navigate to="/engineering" replace />}
+      />
       <Route path="*" element={<Navigate to={homePath} replace />} />
     </Routes>
   );
