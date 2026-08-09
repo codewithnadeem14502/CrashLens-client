@@ -24,13 +24,18 @@ export function EngineeringPage() {
           </span>
           <span>CrashLens</span>
         </Link>
-        <Link
-          className="primary-button"
-          to={isAuthenticated ? "/workspace/projects" : "/auth"}
-        >
-          {isAuthenticated ? "Open dashboard" : "Sign in"}
-          <FiArrowRight />
-        </Link>
+        <div className="report-topbar-actions">
+          <Link className="text-button" to="/test-report">
+            Verification report
+          </Link>
+          <Link
+            className="primary-button"
+            to={isAuthenticated ? "/workspace/projects" : "/auth"}
+          >
+            {isAuthenticated ? "Open dashboard" : "Sign in"}
+            <FiArrowRight />
+          </Link>
+        </div>
       </header>
 
       <main className="engineering-page">

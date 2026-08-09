@@ -131,6 +131,9 @@ export function LandingPage() {
             <Link className="text-button" to="/engineering">
               How it works
             </Link>
+            <Link className="text-button" to="/test-report">
+              Verification
+            </Link>
             {!isAuthenticated && (
               <Link className="text-button" to="/auth">
                 Sign in

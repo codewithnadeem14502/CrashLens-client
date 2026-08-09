@@ -5195,3 +5195,367 @@ textarea:focus-visible,
     padding: 12px 18px;
   }
 }
+
+/* ---------------------------------------------------------------------- */
+/* Verification report page (/test-report)                                */
+/* ---------------------------------------------------------------------- */
+/* Reuses the public-doc shell from the engineering page (.engineering-
+   shell / -topbar / -page / -panel); everything below is report-specific. */
+
+.report-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Headline stats */
+
+.report-hero-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.report-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  padding: 16px 18px;
+}
+
+.report-stat strong {
+  font-size: 1.6rem;
+  line-height: 1.1;
+  color: var(--accent-soft);
+  letter-spacing: -0.02em;
+}
+
+.report-stat .muted {
+  font-size: 0.78rem;
+}
+
+/* Run metadata */
+
+.report-meta-panel {
+  padding-block: 16px;
+}
+
+.report-meta {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.report-meta dt {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.report-meta dd {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: var(--text-soft);
+}
+
+/* Acts */
+
+.report-acts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  counter-reset: report-act;
+}
+
+.report-act {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-left: 2px solid var(--border);
+  padding-left: 18px;
+}
+
+.report-act.is-highlight {
+  border-left-color: var(--accent-primary);
+}
+
+.report-act-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.report-act-head h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.report-act-index {
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+}
+
+.report-act-lede {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.report-notes {
+  margin: 2px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.report-notes li {
+  color: var(--text-tertiary);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+/* Request / response blocks */
+
+.report-block {
+  margin: 4px 0 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--app-surface);
+  overflow: hidden;
+}
+
+.report-block-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-soft);
+}
+
+.report-block-kind {
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--orange-soft);
+  color: var(--accent-soft);
+}
+
+.report-block-response .report-block-kind {
+  background: var(--success-soft);
+  color: var(--status-success);
+}
+
+.report-block-output .report-block-kind {
+  background: var(--info-soft);
+  color: var(--status-info);
+}
+
+.report-block-label {
+  font-family: var(--font-code);
+  font-size: 0.76rem;
+  color: var(--text-soft);
+}
+
+.report-block-code {
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  font-size: 0.76rem;
+  line-height: 1.55;
+  overflow-x: auto;
+}
+
+/* Verdict pills + checklist */
+
+.report-verdict {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.report-verdict-success {
+  background: var(--success-soft);
+  color: var(--status-success);
+}
+
+.report-verdict-info {
+  background: var(--info-soft);
+  color: var(--status-info);
+}
+
+.report-verdict-danger {
+  background: var(--danger-soft);
+  color: var(--status-error);
+}
+
+.report-checklist {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 8px;
+}
+
+.report-check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.82rem;
+  color: var(--text-soft);
+}
+
+/* Tables */
+
+.report-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.report-table th,
+.report-table td {
+  padding: 9px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.report-table thead th {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+.report-table tbody tr:last-child th,
+.report-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.report-table code {
+  font-family: var(--font-code);
+  font-size: 0.78rem;
+}
+
+.report-table-total td {
+  background: var(--surface-soft);
+}
+
+.report-emphasis {
+  color: var(--accent-soft);
+}
+
+/* Bug section */
+
+.report-bug-fields {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.report-bug-fields dt {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.report-bug-fields dd {
+  margin: 5px 0 0;
+  color: var(--text-soft);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.report-bug-fix {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface-soft);
+  padding: 16px;
+}
+
+.report-bug-fix h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.report-bug-fix .muted {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+/* Two-column results */
+
+.report-two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.report-two-col h3 {
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.report-two-col .muted {
+  margin: 0 0 10px;
+  font-size: 0.82rem;
+}
+
+.report-footnote {
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 760px) {
+  .report-topbar-actions {
+    gap: 10px;
+  }
+
+  .report-act {
+    padding-left: 12px;
+  }
+}

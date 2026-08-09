@@ -8,7 +8,8 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "report:md": "node scripts/generate-report-md.mjs"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "^1.2.16",
