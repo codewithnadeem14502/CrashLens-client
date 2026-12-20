@@ -55,6 +55,7 @@ export function WorkflowDiagram() {
         </p>
         <MermaidDiagram
           code={ARCHITECTURE_DIAGRAM}
+          label="System architecture"
           title="CrashLens system architecture: clients call the api-gateway over HTTP, which proxies to seven backend services; event-service, worker-service, issue-service, project-service and monitor-service exchange asynchronous messages through the RabbitMQ crashlens.events topic exchange, and alert-service reads issue-service and monitor-service synchronously with a system JWT."
         />
       </div>
@@ -68,6 +69,8 @@ export function WorkflowDiagram() {
         </p>
         <MermaidDiagram
           code={INGESTION_SEQUENCE_DIAGRAM}
+          label="Event ingestion"
+          initialScale={0.68}
           title="Sequence diagram of event ingestion: the crashlens SDK posts an error with a DSN to the api-gateway, which proxies it to event-service; event-service validates the DSN against its local cache, publishes event.ingested to RabbitMQ and returns 202; worker-service consumes it, dedupes and fingerprints it, and publishes issue.occurrence.detected; issue-service consumes that and upserts an Issue by fingerprint; the engineer then queries issues through the gateway with a user JWT."
         />
       </div>

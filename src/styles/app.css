@@ -5030,23 +5030,119 @@ textarea:focus-visible,
   font-size: 0.82rem;
 }
 
-.engineering-mermaid {
+.engineering-diagram-viewer {
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   background: var(--app-surface);
+  overflow: hidden;
+}
+
+.engineering-diagram-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.engineering-diagram-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 32px;
+  padding: 0 9px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--app-surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.engineering-diagram-controls button:hover:not(:disabled) {
+  border-color: var(--accent-primary);
+  color: var(--accent-soft);
+}
+
+.engineering-diagram-controls button:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.engineering-diagram-controls button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.engineering-diagram-controls .engineering-diagram-reset {
+  min-width: auto;
+}
+
+.engineering-diagram-zoom {
+  min-width: 42px;
+  color: var(--text-soft);
+  font-family: var(--font-code);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.engineering-diagram-hint {
+  margin-left: auto;
+  color: var(--text-tertiary);
+  font-size: 0.72rem;
+}
+
+.engineering-mermaid {
+  height: min(60vh, 560px);
+  min-height: 260px;
   padding: 16px;
-  overflow-x: auto;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.engineering-mermaid:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: -2px;
+}
+
+.engineering-mermaid.is-panning {
+  cursor: grabbing;
 }
 
 .engineering-mermaid svg {
   display: block;
-  margin: 0 auto;
+  margin: 0;
   max-width: 100%;
   height: auto;
+  transform-origin: top left;
+  pointer-events: none;
 }
 
 .engineering-mermaid-fallback {
   margin: 0;
+}
+
+@media (max-width: 600px) {
+  .engineering-diagram-controls {
+    flex-wrap: wrap;
+  }
+
+  .engineering-diagram-hint {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+
+  .engineering-mermaid {
+    height: min(60vh, 440px);
+    min-height: 220px;
+    padding: 10px;
+  }
 }
 
 .engineering-supporting-flows {

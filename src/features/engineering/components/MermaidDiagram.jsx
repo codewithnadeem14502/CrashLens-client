@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 
+const MIN_SCALE = 0.5;
+const MAX_SCALE = 3;
+
 // mermaid is ~large; load it once, lazily, only when a diagram actually
 // mounts - Vite code-splits the dynamic import so it never lands in the
 // main bundle. Initialization is themed off the app's own design tokens
@@ -63,8 +66,23 @@ function loadMermaid() {
 
 let renderSequence = 0;
 
-export function MermaidDiagram({ code, title }) {
+function clampScale(scale) {
+  return Math.min(MAX_SCALE, Math.max(MIN_SCALE, scale));
+}
+
+function applyView(viewport, view) {
+  const svg = viewport?.querySelector("svg");
+  if (svg) {
+    svg.style.transform = `translate(${view.x}px, ${view.y}px) scale(${view.scale})`;
+  }
+}
+
+export function MermaidDiagram({ code, title, label, initialScale = 1 }) {
   const containerRef = useRef(null);
+  const dragRef = useRef(null);
+  const viewRef = useRef({ scale: initialScale, x: 0, y: 0 });
+  const [view, setView] = useState({ scale: initialScale, x: 0, y: 0 });
+  const [isPanning, setIsPanning] = useState(false);
   // Stores *which* source failed rather than a bare boolean, so a new
   // `code` clears the fallback on its own - no synchronous reset in the
   // effect body (which would be a set-state-during-effect).
@@ -85,6 +103,7 @@ export function MermaidDiagram({ code, title }) {
           // "strict") render of a static, app-authored diagram string -
           // no user-controlled input can reach this.
           containerRef.current.innerHTML = svg;
+          applyView(containerRef.current, viewRef.current);
         }
       })
       .catch(() => {
@@ -102,6 +121,135 @@ export function MermaidDiagram({ code, title }) {
     };
   }, [code]);
 
+  useEffect(() => {
+    viewRef.current = view;
+    applyView(containerRef.current, view);
+  }, [view]);
+
+  useEffect(() => {
+    const viewport = containerRef.current;
+    if (!viewport) return undefined;
+
+    function handleWheel(event) {
+      event.preventDefault();
+      const currentView = viewRef.current;
+      const nextScale = clampScale(
+        currentView.scale * Math.exp(-event.deltaY * 0.001),
+      );
+      if (nextScale === currentView.scale) return;
+
+      const svg = viewport.querySelector("svg");
+      const bounds = svg?.getBoundingClientRect();
+      const x = bounds
+        ? currentView.x + (event.clientX - bounds.left) * (1 - nextScale / currentView.scale)
+        : currentView.x;
+      const y = bounds
+        ? currentView.y + (event.clientY - bounds.top) * (1 - nextScale / currentView.scale)
+        : currentView.y;
+      const nextView = { scale: nextScale, x, y };
+      viewRef.current = nextView;
+      setView(nextView);
+    }
+
+    viewport.addEventListener("wheel", handleWheel, { passive: false });
+    return () => viewport.removeEventListener("wheel", handleWheel);
+  }, []);
+
+  function updateView(nextView) {
+    viewRef.current = nextView;
+    setView(nextView);
+  }
+
+  function zoomTo(scale, clientX, clientY) {
+    const currentView = viewRef.current;
+    const nextScale = clampScale(scale);
+    if (nextScale === currentView.scale) return;
+
+    const svg = containerRef.current?.querySelector("svg");
+    const bounds = svg?.getBoundingClientRect();
+    const x = bounds
+      ? currentView.x + (clientX - bounds.left) * (1 - nextScale / currentView.scale)
+      : currentView.x;
+    const y = bounds
+      ? currentView.y + (clientY - bounds.top) * (1 - nextScale / currentView.scale)
+      : currentView.y;
+
+    updateView({ scale: nextScale, x, y });
+  }
+
+  function zoomFromCenter(factor) {
+    const bounds = containerRef.current?.getBoundingClientRect();
+    if (!bounds) return;
+    zoomTo(
+      viewRef.current.scale * factor,
+      bounds.left + bounds.width / 2,
+      bounds.top + bounds.height / 2,
+    );
+  }
+
+  function handlePointerDown(event) {
+    if (event.button !== 0) return;
+    dragRef.current = {
+      pointerId: event.pointerId,
+      clientX: event.clientX,
+      clientY: event.clientY,
+    };
+    setIsPanning(true);
+    event.currentTarget.setPointerCapture?.(event.pointerId);
+  }
+
+  function handlePointerMove(event) {
+    const drag = dragRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+
+    const currentView = viewRef.current;
+    updateView({
+      ...currentView,
+      x: currentView.x + event.clientX - drag.clientX,
+      y: currentView.y + event.clientY - drag.clientY,
+    });
+    dragRef.current = {
+      ...drag,
+      clientX: event.clientX,
+      clientY: event.clientY,
+    };
+  }
+
+  function stopDragging(event) {
+    if (dragRef.current?.pointerId === event.pointerId) {
+      dragRef.current = null;
+      setIsPanning(false);
+      if (event.currentTarget.hasPointerCapture?.(event.pointerId)) {
+        event.currentTarget.releasePointerCapture(event.pointerId);
+      }
+    }
+  }
+
+  function handleKeyDown(event) {
+    const currentView = viewRef.current;
+    const panStep = 40;
+    const pan = {
+      ArrowLeft: { x: panStep, y: 0 },
+      ArrowRight: { x: -panStep, y: 0 },
+      ArrowUp: { x: 0, y: panStep },
+      ArrowDown: { x: 0, y: -panStep },
+    }[event.key];
+
+    if (pan) {
+      event.preventDefault();
+      updateView({ ...currentView, x: currentView.x + pan.x, y: currentView.y + pan.y });
+    } else if (event.key === "+" || event.key === "=") {
+      event.preventDefault();
+      zoomFromCenter(1.2);
+    } else if (event.key === "-") {
+      event.preventDefault();
+      zoomFromCenter(1 / 1.2);
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      updateView({ scale: initialScale, x: 0, y: 0 });
+    }
+  }
+
   if (failed) {
     // Fail safe: if mermaid can't load/render (offline chunk load failure,
     // old browser), show the diagram source instead of an empty gap.
@@ -113,15 +261,59 @@ export function MermaidDiagram({ code, title }) {
   }
 
   return (
-    <div
-      ref={containerRef}
-      className="engineering-mermaid"
-      role="img"
-      aria-label={title}
-      // Wide diagrams scroll horizontally (overflow-x: auto) - focusable
-      // so keyboard-only users can scroll them too.
-      tabIndex={0}
-    />
+    <div className="engineering-diagram-viewer">
+      <div
+        className="engineering-diagram-controls"
+        role="group"
+        aria-label={`${label} diagram controls`}
+      >
+        <button
+          type="button"
+          aria-label={`Zoom out ${label}`}
+          title="Zoom out"
+          disabled={view.scale <= MIN_SCALE}
+          onClick={() => zoomFromCenter(1 / 1.2)}
+        >
+          −
+        </button>
+        <output className="engineering-diagram-zoom" aria-live="polite">
+          {Math.round(view.scale * 100)}%
+        </output>
+        <button
+          type="button"
+          aria-label={`Zoom in ${label}`}
+          title="Zoom in"
+          disabled={view.scale >= MAX_SCALE}
+          onClick={() => zoomFromCenter(1.2)}
+        >
+          +
+        </button>
+        <button
+          type="button"
+          className="engineering-diagram-reset"
+          aria-label={`Reset ${label} view`}
+          onClick={() => updateView({ scale: initialScale, x: 0, y: 0 })}
+        >
+          Reset
+        </button>
+        <span className="engineering-diagram-hint">
+          Drag to move · Scroll to zoom · Arrow keys to pan
+        </span>
+      </div>
+      <div
+        ref={containerRef}
+        className={`engineering-mermaid${isPanning ? " is-panning" : ""}`}
+        role="img"
+        aria-label={title}
+        aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown + - Home"
+        tabIndex={0}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={stopDragging}
+        onPointerCancel={stopDragging}
+        onKeyDown={handleKeyDown}
+      />
+    </div>
   );
 }
 

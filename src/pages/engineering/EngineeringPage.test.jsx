@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 import EngineeringPage from "./EngineeringPage";
@@ -85,5 +85,34 @@ describe("EngineeringPage", () => {
     expect(
       screen.getByRole("heading", { name: "Quick start" }),
     ).toBeInTheDocument();
+  });
+
+  it("provides independent zoom and reset controls for both diagrams", () => {
+    renderEngineeringPage();
+
+    expect(screen.getAllByText("68%")).toHaveLength(1);
+    expect(screen.getAllByText("100%")).toHaveLength(1);
+
+    fireEvent.click(screen.getByRole("button", { name: "Zoom in System architecture" }));
+
+    expect(screen.getByText("120%")).toBeInTheDocument();
+    expect(screen.getAllByText("68%")).toHaveLength(1);
+
+    fireEvent.click(screen.getByRole("button", { name: "Reset System architecture view" }));
+
+    expect(screen.getAllByText("100%")).toHaveLength(1);
+    expect(screen.getAllByText("68%")).toHaveLength(1);
+    expect(screen.getByRole("button", { name: "Zoom in Event ingestion" })).toBeInTheDocument();
+
+    fireEvent.wheel(
+      screen.getByRole("img", { name: /CrashLens system architecture/ }),
+      { deltaY: -300, clientX: 100, clientY: 100 },
+    );
+
+    expect(screen.getByText("135%")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Reset Event ingestion view" }));
+
+    expect(screen.getAllByText("68%")).toHaveLength(1);
   });
 });
