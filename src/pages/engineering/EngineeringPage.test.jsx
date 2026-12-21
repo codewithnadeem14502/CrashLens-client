@@ -1,6 +1,13 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
+import { ToastProvider } from "../../shared/components/ToastProvider";
 import EngineeringPage from "./EngineeringPage";
 
 // Public reference page - this test exists to guard the things that matter
@@ -28,7 +35,9 @@ vi.mock("mermaid", () => ({
 const renderEngineeringPage = () =>
   render(
     <MemoryRouter>
-      <EngineeringPage />
+      <ToastProvider>
+        <EngineeringPage />
+      </ToastProvider>
     </MemoryRouter>,
   );
 
@@ -37,7 +46,10 @@ describe("EngineeringPage", () => {
     renderEngineeringPage();
 
     expect(
-      screen.getByRole("heading", { level: 1, name: "How CrashLens works" }),
+      screen.getByRole("heading", { level: 1, name: "CrashLens" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Turn production failures into clear, actionable issues."),
     ).toBeInTheDocument();
   });
 
@@ -58,17 +70,31 @@ describe("EngineeringPage", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("renders every major section", () => {
+  it("shows the footer with the supplied social profiles", () => {
+    renderEngineeringPage();
+
+    expect(
+      screen.getByText("© 2027 CrashLens. All rights reserved."),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Nadeem").closest(".engineering-footer-credit"),
+    ).toHaveTextContent("Made with JavaScript by Nadeem");
+    expect(
+      screen.getByRole("link", { name: "Nadeem on LinkedIn" }),
+    ).toHaveAttribute("href", "https://www.linkedin.com/in/codewithnadeem/");
+    expect(
+      screen.getByRole("link", { name: "Nadeem on GitHub" }),
+    ).toHaveAttribute("href", "https://github.com/codewithnadeem14502");
+  });
+
+  it("presents the project purpose, key capabilities, and delivery flows", () => {
     renderEngineeringPage();
 
     expect(
       screen.getByRole("heading", { name: "Key features" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "High-level workflow" }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("heading", { name: "Reading the diagrams" }),
+      screen.getByRole("heading", { name: "How an event becomes an issue" }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { name: "System architecture" }),
@@ -76,15 +102,95 @@ describe("EngineeringPage", () => {
     expect(
       screen.getByRole("heading", { name: "Event ingestion, end to end" }),
     ).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Dashboards & alerts" })).toBeInTheDocument();
+    expect(screen.getByRole("list", { name: "CrashLens project at a glance" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Engineering FAQ" })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Packages" })).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Technology stack" })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Supporting flows" })).not.toBeInTheDocument();
+  });
+
+  it("shows a prioritized logo-only stack and offers a concise SDK quick start", () => {
+    renderEngineeringPage();
+
+    const logos = within(
+      screen.getByRole("list", { name: "CrashLens technology logos" }),
+    )
+      .getAllByRole("img")
+      .map((logo) => logo.getAttribute("aria-label"));
+    expect(logos.slice(0, 6)).toEqual([
+      "React 19",
+      "Node.js",
+      "Express",
+      "MongoDB and Mongoose",
+      "RabbitMQ",
+      "Redis",
+    ]);
+    expect(logos).toContain("AWS");
+    expect(logos).toContain("Hostinger");
+    expect(screen.queryByText("React 19")).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Quick start" })).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Packages" }),
-    ).toBeInTheDocument();
+      screen.getByRole("link", { name: "View crashlens on npm" }),
+    ).toHaveAttribute("href", "https://www.npmjs.com/package/crashlens");
     expect(
-      screen.getByRole("heading", { name: "Technology stack" }),
-    ).toBeInTheDocument();
+      screen.getByRole("article", { name: "server.js code example" }),
+    ).toHaveTextContent("crashlens.errorHandler()");
+  });
+
+  it("copies the SDK install command and confirms the action", async () => {
+    const clipboardDescriptor = Object.getOwnPropertyDescriptor(
+      navigator,
+      "clipboard",
+    );
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
+
+    try {
+      renderEngineeringPage();
+      fireEvent.click(
+        screen.getByRole("button", { name: "Copy npm install command" }),
+      );
+
+      await waitFor(() => {
+        expect(writeText).toHaveBeenCalledWith("npm install crashlens");
+        expect(
+          screen.getByRole("button", { name: "Install command copied" }),
+        ).toBeInTheDocument();
+      });
+    } finally {
+      if (clipboardDescriptor) {
+        Object.defineProperty(navigator, "clipboard", clipboardDescriptor);
+      } else {
+        Reflect.deleteProperty(navigator, "clipboard");
+      }
+    }
+  });
+
+  it("keeps FAQ answers collapsed until their question is selected", () => {
+    renderEngineeringPage();
+
+    const question = screen.getByRole("button", {
+      name: /What happens when message processing fails/,
+    });
+    expect(question).toHaveAttribute("aria-expanded", "false");
     expect(
-      screen.getByRole("heading", { name: "Quick start" }),
-    ).toBeInTheDocument();
+      screen.queryByText(
+        /event-service does not currently have a publisher retry\/DLQ wrapper/,
+      ),
+    ).not.toBeInTheDocument();
+
+    fireEvent.click(question);
+
+    expect(question).toHaveAttribute("aria-expanded", "true");
+    expect(
+      screen.getByText(
+        /event-service does not currently have a publisher retry\/DLQ wrapper/,
+      ),
+    ).toBeVisible();
   });
 
   it("provides independent zoom and reset controls for both diagrams", () => {

@@ -3,8 +3,10 @@
 
 const npm = (name) => `https://www.npmjs.com/package/${name}`;
 
+export const CRASHLENS_PACKAGE_URL = npm("crashlens");
+
 export const PACKAGES = [
-  { name: "crashlens", url: npm("crashlens"), note: "This product's own SDK" },
+  { name: "crashlens", url: CRASHLENS_PACKAGE_URL, note: "This product's own SDK" },
   { name: "react", url: npm("react") },
   { name: "react-router-dom", url: npm("react-router-dom") },
   { name: "tailwindcss", url: npm("tailwindcss") },

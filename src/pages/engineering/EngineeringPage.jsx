@@ -1,12 +1,13 @@
 import { Link } from "react-router-dom";
-import { FiArrowRight, FiShield } from "react-icons/fi";
+import { FiArrowRight, FiHeart, FiShield } from "react-icons/fi";
+import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { useAuth } from "../../shared/auth/useAuth";
 import { IntroSection } from "../../features/engineering/components/IntroSection";
 import { FeatureOverview } from "../../features/engineering/components/FeatureOverview";
 import { WorkflowDiagram } from "../../features/engineering/components/WorkflowDiagram";
-import { PackagesSection } from "../../features/engineering/components/PackagesSection";
 import { TechStackSection } from "../../features/engineering/components/TechStackSection";
 import { CodeSampleSection } from "../../features/engineering/components/CodeSampleSection";
+import { EngineeringFaq } from "../../features/engineering/components/EngineeringFaq";
 
 // Public reference page - deliberately not behind ProtectedRoute and NOT
 // rendered inside WorkspaceLayout: it must work with no session at all, so
@@ -39,24 +40,47 @@ export function EngineeringPage() {
       </header>
 
       <main className="engineering-page">
-        <header className="issues-header">
-          <div>
-            <p className="eyebrow">Engineering</p>
-            <h1>How CrashLens works</h1>
-            <p className="muted">
-              Features, the workflow, the stack, and how to send us your first
-              error.
-            </p>
-          </div>
-        </header>
-
         <IntroSection />
         <FeatureOverview />
         <WorkflowDiagram />
-        <PackagesSection />
         <TechStackSection />
         <CodeSampleSection />
+        <EngineeringFaq />
       </main>
+
+      <footer className="engineering-footer">
+        <div className="engineering-footer-content">
+          <p className="engineering-footer-copyright">
+            © 2027 CrashLens. All rights reserved.
+          </p>
+          <p className="engineering-footer-credit">
+            <span>Made with</span>{" "}
+            <FiHeart aria-hidden="true" focusable="false" />
+            {" "}<span>JavaScript by</span>{" "}
+            <strong>Nadeem</strong>
+          </p>
+          <nav aria-label="Social profiles" className="engineering-footer-socials">
+            <a
+              aria-label="Nadeem on LinkedIn"
+              className="engineering-footer-social-link linkedin"
+              href="https://www.linkedin.com/in/codewithnadeem/"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <FaLinkedin aria-hidden="true" focusable="false" />
+            </a>
+            <a
+              aria-label="Nadeem on GitHub"
+              className="engineering-footer-social-link github"
+              href="https://github.com/codewithnadeem14502"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <FaGithub aria-hidden="true" focusable="false" />
+            </a>
+          </nav>
+        </div>
+      </footer>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
+import { ToastProvider } from "../shared/components/ToastProvider";
 import { AppRoutes } from "./AppRoutes";
 
 // The engineering page is public and lives outside /workspace. These tests
@@ -22,7 +23,9 @@ vi.mock("mermaid", () => ({
 const renderAt = (path) =>
   render(
     <MemoryRouter initialEntries={[path]}>
-      <AppRoutes />
+      <ToastProvider>
+        <AppRoutes />
+      </ToastProvider>
     </MemoryRouter>,
   );
 
@@ -32,7 +35,7 @@ describe("engineering route", () => {
 
     await waitFor(() => {
       expect(
-        screen.getByRole("heading", { level: 1, name: "How CrashLens works" }),
+        screen.getByRole("heading", { level: 1, name: "CrashLens" }),
       ).toBeInTheDocument();
     });
   });
@@ -45,7 +48,7 @@ describe("engineering route", () => {
     // route and not the ProtectedRoute-guarded workspace.
     await waitFor(() => {
       expect(
-        screen.getByRole("heading", { level: 1, name: "How CrashLens works" }),
+        screen.getByRole("heading", { level: 1, name: "CrashLens" }),
       ).toBeInTheDocument();
     });
   });
