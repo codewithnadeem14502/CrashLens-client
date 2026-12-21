@@ -1,6 +1,6 @@
 // Interview-prep material for the CrashLens walkthrough document.
 //
-// This is deliberately NOT rendered on the public /test-report page - that
+// This is deliberately NOT rendered on the public /verification page - that
 // page is what you show an interviewer; this is what you read beforehand.
 // It lives beside e2eReport.js so the generated markdown can pull the hard
 // numbers from there and never drift from what the page displays.
@@ -45,7 +45,7 @@ the SDK call through to the alert it triggered.`;
 
 export const HOW_TO_USE = [
   "Read the pitches first - the 30-second one is your opener, the 2-minute one is what you say when they ask you to go deeper.",
-  "The seven acts are your demo script. If you have a screen, open /test-report and walk down it; if you don't, the acts still work as a spoken story.",
+  "The seven acts are your demo script. If you have a screen, open /verification and walk down it; if you don't, the acts still work as a spoken story.",
   "The bug section is your strongest single answer to \"tell me about a bug you found\" - it has a root cause, a wrong-but-tempting fix, and a better one.",
   "Skim the anticipated questions last. Don't memorise answers - know which fact each one rests on.",
 ];
@@ -180,7 +180,7 @@ export const NUMBERS_TO_KNOW = [
 export const DEMO_SCRIPT = [
   "Open / - the landing page, one line on what it does.",
   "Open /engineering - the architecture and the ingestion sequence diagram. Talk through the 202-then-async boundary; that diagram is doing the explaining for you.",
-  "Open /test-report - the verification run. Scroll to Act V and point at occurrenceCount: 7.",
+  "Open /verification - the verification run. Scroll to the observed grouping result and point out that seven occurrences became one issue.",
   "If they want the product itself: the demo login button on /auth drops straight into a read-only workspace with real data - no signup.",
   "Keep the bug section for when they ask about debugging, not before.",
 ];

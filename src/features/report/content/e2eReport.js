@@ -7,23 +7,14 @@
 // rather than editing it to look better.
 
 export const REPORT_META = {
-  title: "End-to-end verification",
+  title: "Verification report",
   subtitle:
-    "A full black-box run of CrashLens: a brand-new tenant, a real third-party app, and every signal type followed from the SDK call to the alert it triggers.",
+    "Black-box end-to-end verification of CrashLens using a separate instrumented application and a live, multi-service stack.",
   runDate: "3 August 2026",
   build: "crasLens-backend @ main (post demo-login + DSN-host fixes)",
   method:
     "Black-box, against a live 11-container stack, driven by a real application (TripWire) using the published crashlens npm SDK.",
 };
-
-export const HEADLINE_STATS = [
-  // Keep in sync with ASSERTION_GROUPS below - TestReportPage.test.jsx
-  // fails if the headline and the per-group counts ever disagree.
-  { value: "42/42", label: "End-to-end assertions passed" },
-  { value: "270", label: "Backend tests passing, 0 failing" },
-  { value: "10/10", label: "Simulator actions behaved as designed" },
-  { value: "0", label: "Failed requests in the browser session" },
-];
 
 export const SUMMARY = [
   "CrashLens is a self-hosted observability platform - the category Sentry and Datadog live in. An application installs a small SDK, and from then on every unhandled exception, slow request, log line and missed cron job flows into one triage queue.",

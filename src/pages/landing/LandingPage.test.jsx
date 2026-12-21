@@ -47,8 +47,11 @@ describe("LandingPage", () => {
       screen.getByRole("link", { name: /how it works/i }),
     ).toHaveAttribute("href", "#workflow");
     expect(
-      screen.getByRole("link", { name: /architecture/i }),
+      screen.getByRole("link", { name: /engineering/i }),
     ).toHaveAttribute("href", "/engineering");
+    expect(
+      screen.getByRole("link", { name: /^verification$/i }),
+    ).toHaveAttribute("href", "/verification");
   });
 
   it("renders for an authenticated visitor with a dashboard CTA, no sign-in link", () => {

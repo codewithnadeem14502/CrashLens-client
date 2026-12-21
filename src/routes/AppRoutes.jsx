@@ -16,7 +16,7 @@ import DashboardDetailPage from "../pages/dashboards/DashboardDetailPage";
 import AlertsPage from "../pages/alerts/AlertsPage";
 import AlertRuleDetailPage from "../pages/alerts/AlertRuleDetailPage";
 import { EngineeringPage } from "../pages/engineering/EngineeringPage";
-import { TestReportPage } from "../pages/report/TestReportPage";
+import { VerificationPage } from "../pages/report/VerificationPage";
 import { ProtectedRoute } from "./ProtectedRoute";
 
 export function AppRoutes() {
@@ -148,7 +148,9 @@ export function AppRoutes() {
       <Route path="/engineering" element={<EngineeringPage />} />
       {/* Public verification report - same family as /engineering: no
           session, no account data read. */}
-      <Route path="/test-report" element={<TestReportPage />} />
+      <Route path="/verification" element={<VerificationPage />} />
+      {/* Preserve the former public URL for existing bookmarks and references. */}
+      <Route path="/test-report" element={<Navigate to="/verification" replace />} />
       {/* Old sidebar-era URL - keep it working for bookmarks/links. */}
       <Route
         path="/workspace/engineering"

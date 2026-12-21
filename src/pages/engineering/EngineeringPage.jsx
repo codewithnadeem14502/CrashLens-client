@@ -26,8 +26,8 @@ export function EngineeringPage() {
           <span>CrashLens</span>
         </Link>
         <div className="report-topbar-actions">
-          <Link className="text-button" to="/test-report">
-            Verification report
+          <Link className="text-button" to="/verification">
+            Verification
           </Link>
           <Link
             className="primary-button"

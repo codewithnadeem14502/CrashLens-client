@@ -5906,7 +5906,7 @@ textarea:focus-visible,
 }
 
 /* ---------------------------------------------------------------------- */
-/* Verification report page (/test-report)                                */
+/* Verification report page (/verification)                               */
 /* ---------------------------------------------------------------------- */
 /* Reuses the public-doc shell from the engineering page (.engineering-
    shell / -topbar / -page / -panel); everything below is report-specific. */
@@ -6259,6 +6259,241 @@ textarea:focus-visible,
   line-height: 1.55;
 }
 
+.verification-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.verification-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 32px;
+  padding: clamp(18px, 3vw, 32px) 0 8px;
+}
+
+.verification-hero-copy {
+  max-width: 780px;
+}
+
+.verification-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  color: var(--status-success);
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+}
+
+.verification-hero h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+.verification-lede {
+  max-width: 700px;
+  margin: 16px 0 0;
+  color: var(--text-soft);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.verification-score {
+  display: flex;
+  min-width: 190px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  border-left: 1px solid var(--border);
+  padding: 8px 0 8px 24px;
+}
+
+.verification-score span,
+.verification-score small {
+  color: var(--text-tertiary);
+  font-size: 0.76rem;
+}
+
+.verification-score strong {
+  color: var(--accent-soft);
+  font-size: 2rem;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.verification-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.verification-metric {
+  display: flex;
+  min-height: 92px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  padding: 14px 16px;
+}
+
+.verification-metric strong {
+  color: var(--text);
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+}
+
+.verification-metric span {
+  color: var(--text-tertiary);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.verification-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(18px, 2.5vw, 26px);
+}
+
+.verification-section > p {
+  max-width: 940px;
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.verification-section .panel-heading {
+  margin: 0;
+}
+
+.verification-outcomes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.verification-outcome {
+  display: flex;
+  min-height: 84px;
+  flex-direction: column;
+  gap: 6px;
+  border-left: 2px solid var(--accent-primary);
+  background: var(--surface-soft);
+  padding: 12px 14px;
+}
+
+.verification-outcome strong {
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.verification-outcome span {
+  color: var(--text-tertiary);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.verification-coverage {
+  display: flex;
+  flex-direction: column;
+}
+
+.verification-coverage-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+  color: var(--text-soft);
+  font-size: 0.86rem;
+}
+
+.verification-coverage-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.verification-coverage-result {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+  color: var(--status-success);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.verification-finding {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+}
+
+.verification-finding dt,
+.verification-context span {
+  color: var(--text-tertiary);
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.verification-finding dd {
+  max-width: 1000px;
+  margin: 4px 0 0;
+  color: var(--text-soft);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.verification-context {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 24px;
+}
+
+.verification-context div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.verification-context strong {
+  color: var(--text-soft);
+  font-size: 0.84rem;
+  font-weight: 550;
+}
+
+.verification-caveat {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  color: var(--text-tertiary) !important;
+  font-size: 0.79rem !important;
+}
+
+.verification-caveat svg {
+  flex: 0 0 auto;
+  margin-top: 3px;
+}
+
+.verification-shell .site-footer {
+  margin-top: 0;
+}
+
 @media (max-width: 760px) {
   .report-topbar-actions {
     gap: 10px;
@@ -6266,6 +6501,37 @@ textarea:focus-visible,
 
   .report-act {
     padding-left: 12px;
+  }
+
+  .verification-hero {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .verification-score {
+    min-width: 0;
+    border-top: 1px solid var(--border);
+    border-left: 0;
+    padding: 16px 0 0;
+  }
+
+  .verification-metrics,
+  .verification-outcomes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .verification-metrics,
+  .verification-outcomes,
+  .verification-context {
+    grid-template-columns: 1fr;
+  }
+
+  .verification-coverage-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
   }
 }
 
