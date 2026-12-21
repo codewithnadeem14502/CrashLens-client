@@ -24,22 +24,30 @@ function renderLanding() {
 }
 
 describe("LandingPage", () => {
-  it("renders for a logged-out visitor with a sign-in CTA to /auth", () => {
+  it("renders a product-focused pitch and start-monitoring CTA for logged-out visitors", () => {
     mockUseAuth.mockReturnValue({ isAuthenticated: false });
 
     renderLanding();
 
     expect(
-      screen.getByRole("heading", { level: 1, name: /fix it/i }),
+      screen.getByRole("heading", {
+        level: 1,
+        name: /full story behind every production issue/i,
+      }),
     ).toBeInTheDocument();
-    const getStartedLinks = screen.getAllByRole("link", { name: /get started/i });
-    expect(getStartedLinks[0]).toHaveAttribute("href", "/auth");
+    const startMonitoringLinks = screen.getAllByRole("link", {
+      name: /start monitoring/i,
+    });
+    expect(startMonitoringLinks[0]).toHaveAttribute("href", "/auth");
     expect(screen.getAllByRole("link", { name: /sign in/i }).length).toBeGreaterThan(0);
     expect(
       screen.getByRole("button", { name: /try the live demo/i }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: /how it works/i }),
+    ).toHaveAttribute("href", "#workflow");
+    expect(
+      screen.getByRole("link", { name: /architecture/i }),
     ).toHaveAttribute("href", "/engineering");
   });
 
@@ -57,22 +65,49 @@ describe("LandingPage", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("showcases all three capability groups", () => {
+  it("uses the shared current-year footer and social profile links", () => {
     mockUseAuth.mockReturnValue({ isAuthenticated: false });
 
     renderLanding();
 
-    expect(screen.getByText(/error monitoring & issue tracking/i)).toBeInTheDocument();
-    expect(screen.getByText(/performance monitoring & tracing/i)).toBeInTheDocument();
-    expect(screen.getByText(/ai-assisted issue resolution/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        `© ${new Date().getFullYear()} CrashLens. All rights reserved.`,
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Nadeem on LinkedIn" }),
+    ).toHaveAttribute("href", "https://www.linkedin.com/in/codewithnadeem/");
+    expect(
+      screen.getByRole("link", { name: "Nadeem on GitHub" }),
+    ).toHaveAttribute("href", "https://github.com/codewithnadeem14502");
   });
 
-  it("marks AI-Assisted Issue Resolution as upcoming, not shipped", () => {
+  it("explains the workflow and the shipped observability capabilities", () => {
     mockUseAuth.mockReturnValue({ isAuthenticated: false });
 
     renderLanding();
 
-    expect(screen.getByText(/^upcoming$/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: /clearer next step when production breaks/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/errors & issue grouping/i)).toBeInTheDocument();
+    expect(screen.getByText(/performance tracing/i)).toBeInTheDocument();
+    expect(screen.getByText(/logs, dashboards & alerts/i)).toBeInTheDocument();
+    expect(screen.getByText(/cron & uptime monitoring/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole("region", { name: /signals unified by CrashLens/i }),
+    ).toHaveTextContent(/one prioritized issue queue/i);
+  });
+
+  it("does not pitch planned AI assistance as a shipped capability", () => {
+    mockUseAuth.mockReturnValue({ isAuthenticated: false });
+
+    renderLanding();
+
+    expect(
+      screen.queryByText(/ai-assisted issue resolution|upcoming/i),
+    ).not.toBeInTheDocument();
   });
 
   it("still shows the decorative live issue stream", () => {

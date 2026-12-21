@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
-import { FiArrowRight, FiHeart, FiShield } from "react-icons/fi";
-import { FaGithub, FaLinkedin } from "react-icons/fa6";
+import { FiArrowRight, FiShield } from "react-icons/fi";
 import { useAuth } from "../../shared/auth/useAuth";
+import { SiteFooter } from "../../shared/components/SiteFooter";
 import { IntroSection } from "../../features/engineering/components/IntroSection";
 import { FeatureOverview } from "../../features/engineering/components/FeatureOverview";
 import { WorkflowDiagram } from "../../features/engineering/components/WorkflowDiagram";
@@ -48,39 +48,7 @@ export function EngineeringPage() {
         <EngineeringFaq />
       </main>
 
-      <footer className="engineering-footer">
-        <div className="engineering-footer-content">
-          <p className="engineering-footer-copyright">
-            © 2027 CrashLens. All rights reserved.
-          </p>
-          <p className="engineering-footer-credit">
-            <span>Made with</span>{" "}
-            <FiHeart aria-hidden="true" focusable="false" />
-            {" "}<span>JavaScript by</span>{" "}
-            <strong>Nadeem</strong>
-          </p>
-          <nav aria-label="Social profiles" className="engineering-footer-socials">
-            <a
-              aria-label="Nadeem on LinkedIn"
-              className="engineering-footer-social-link linkedin"
-              href="https://www.linkedin.com/in/codewithnadeem/"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <FaLinkedin aria-hidden="true" focusable="false" />
-            </a>
-            <a
-              aria-label="Nadeem on GitHub"
-              className="engineering-footer-social-link github"
-              href="https://github.com/codewithnadeem14502"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <FaGithub aria-hidden="true" focusable="false" />
-            </a>
-          </nav>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

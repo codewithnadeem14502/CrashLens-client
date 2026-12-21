@@ -74,10 +74,12 @@ describe("EngineeringPage", () => {
     renderEngineeringPage();
 
     expect(
-      screen.getByText("© 2027 CrashLens. All rights reserved."),
+      screen.getByText(
+        `© ${new Date().getFullYear()} CrashLens. All rights reserved.`,
+      ),
     ).toBeInTheDocument();
     expect(
-      screen.getByText("Nadeem").closest(".engineering-footer-credit"),
+      screen.getByText("Nadeem").closest(".site-footer-credit"),
     ).toHaveTextContent("Made with JavaScript by Nadeem");
     expect(
       screen.getByRole("link", { name: "Nadeem on LinkedIn" }),

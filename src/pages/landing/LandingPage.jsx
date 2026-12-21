@@ -2,112 +2,77 @@ import { Link } from "react-router-dom";
 import {
   FiActivity,
   FiArrowRight,
-  FiBarChart2,
-  FiBell,
   FiCheckCircle,
   FiFileText,
   FiRadio,
   FiShield,
   FiUploadCloud,
-  FiZap,
 } from "react-icons/fi";
 import { useAuth } from "../../shared/auth/useAuth";
 import { DemoLoginButton } from "../../features/auth/components/DemoLoginButton";
+import { SiteFooter } from "../../shared/components/SiteFooter";
 import { LiveIssueStream } from "./LiveIssueStream";
 import { useScrollReveal } from "./useScrollReveal";
 
-const STATS = [
-  { value: "8", label: "Microservices, one product" },
-  { value: "1", label: "Triage queue for every signal" },
-  { value: "4", label: "Signal types unified" },
-  { value: "<5 min", label: "From install to first event" },
+const SIGNALS = [
+  { icon: FiShield, label: "Errors" },
+  { icon: FiActivity, label: "Traces" },
+  { icon: FiFileText, label: "Logs" },
+  { icon: FiRadio, label: "Cron & uptime" },
 ];
 
 const PIPELINE = [
   {
     icon: FiUploadCloud,
-    title: "Instrument",
+    label: "Capture",
+    title: "Bring production signals in",
     description:
-      "Drop the crashlens SDK into your app - one init call, no extra infrastructure to run.",
+      "Collect exceptions, request traces, logs, scheduled check-ins, and uptime events.",
   },
   {
-    icon: FiRadio,
-    title: "Ingest & group",
+    icon: FiActivity,
+    label: "Correlate",
+    title: "Keep the useful context together",
     description:
-      "Errors, traces, logs, and check-ins stream through the gateway and get grouped automatically.",
+      "Group repeat errors and inspect the related request, performance, and log context.",
   },
   {
     icon: FiCheckCircle,
-    title: "Triage & fix",
+    label: "Triage",
+    title: "Give engineers a clear place to act",
     description:
-      "One prioritized issue queue with full context - triage once, ship the fix.",
+      "Bring the highest-priority issue forward with the context to investigate it.",
   },
 ];
 
-const FLOW = [
+const CAPABILITIES = [
   {
-    key: "catch",
-    eyebrow: "Catch it",
-    title: "Know the moment something breaks",
+    icon: FiShield,
+    title: "Errors & issue grouping",
     description:
-      "Every unhandled error and missed heartbeat lands in one triage queue, grouped and prioritized automatically - not scattered across log files and cron output.",
-    features: [
-      {
-        icon: FiShield,
-        title: "Error Monitoring & Issue Tracking",
-        description:
-          "The crashlens SDK captures exceptions with a full stack trace, request context, and environment, then groups repeat occurrences into a single Issue you triage once instead of a hundred times.",
-      },
-      {
-        icon: FiRadio,
-        title: "Cron & Uptime Monitoring",
-        description:
-          "Cron jobs check in on a schedule and uptime probes hit your endpoints on a timer - a missed check-in, a timeout, or a downed URL becomes an issue with the same triage flow as an error.",
-      },
-    ],
+      "Capture stack traces and request context, then group repeat events into issues your team can triage once.",
+    outcome: "See the exception, environment, and request context together.",
   },
   {
-    key: "understand",
-    eyebrow: "Understand it",
-    title: "See the request, not just the exception",
+    icon: FiActivity,
+    title: "Performance tracing",
     description:
-      "Latency, throughput, and the surrounding log lines sit next to the error - so you're reading the whole story before you start debugging, not just a stack trace in isolation.",
-    features: [
-      {
-        icon: FiActivity,
-        title: "Performance Monitoring & Tracing",
-        description:
-          "Per-endpoint request volume, average/p95/p99 latency, and error rate over time - so a slow release shows up as a trend on a chart, not a string of angry support tickets.",
-      },
-      {
-        icon: FiFileText,
-        title: "Logs",
-        description:
-          "Batched log ingestion with level and search filtering, cross-linked to the trace that produced them - go from a slow request straight to the log lines around it.",
-      },
-      {
-        icon: FiBarChart2,
-        title: "Custom Dashboards & Alerts",
-        description:
-          "Build a dashboard from the same issue/performance/log/monitor data with a widget-and-query builder, and wire alert rules on top so the right threshold pages the right person.",
-      },
-    ],
+      "Follow endpoint throughput, latency percentiles, and error rates to spot slow requests and regressions.",
+    outcome: "Find where a request slows down before digging through logs.",
   },
   {
-    key: "fix",
-    eyebrow: "Fix it",
-    title: "Get to the fix faster, with a human still in the loop",
+    icon: FiFileText,
+    title: "Logs, dashboards & alerts",
     description:
-      "A read-only assistant reads the same stack trace and context you'd read yourself and proposes a fix to review - it never opens a pull request or touches your repository on its own.",
-    features: [
-      {
-        icon: FiZap,
-        title: "AI-Assisted Issue Resolution",
-        description:
-          "Suggested root cause and fix, generated from the issue's own stack trace and event context - a starting point for the engineer who owns the fix, not an autonomous commit.",
-        upcoming: true,
-      },
-    ],
+      "Search logs, connect them to traces, and build dashboards and threshold alerts from the same signals.",
+    outcome: "Move from a chart or alert straight to the supporting detail.",
+  },
+  {
+    icon: FiRadio,
+    title: "Cron & uptime monitoring",
+    description:
+      "Track scheduled job check-ins and endpoint availability alongside application errors.",
+    outcome: "Notice missed jobs and outages in the same triage workflow.",
   },
 ];
 
@@ -115,21 +80,24 @@ export function LandingPage() {
   const { isAuthenticated } = useAuth();
   const revealRef = useScrollReveal();
   const ctaTo = isAuthenticated ? "/workspace/projects" : "/auth";
-  const ctaLabel = isAuthenticated ? "Open dashboard" : "Get started";
+  const ctaLabel = isAuthenticated ? "Open dashboard" : "Start monitoring";
 
   return (
     <div className="landing-page" ref={revealRef}>
       <header className="landing-nav">
-        <div className="landing-nav-pill">
-          <span className="landing-nav-brand">
+        <div className="landing-nav-inner">
+          <Link className="landing-nav-brand" to="/" aria-label="CrashLens home">
             <span className="brand-mark small">
               <FiShield />
             </span>
-            CrashLens
-          </span>
-          <div className="landing-nav-actions">
-            <Link className="text-button" to="/engineering">
+            <span>CrashLens</span>
+          </Link>
+          <nav aria-label="Primary navigation" className="landing-nav-actions">
+            <a className="text-button" href="#workflow">
               How it works
+            </a>
+            <Link className="text-button" to="/engineering">
+              Architecture
             </Link>
             <Link className="text-button" to="/test-report">
               Verification
@@ -143,7 +111,7 @@ export function LandingPage() {
               {ctaLabel}
               <FiArrowRight />
             </Link>
-          </div>
+          </nav>
         </div>
       </header>
 
@@ -153,16 +121,15 @@ export function LandingPage() {
         <div className="landing-hero-inner">
           <div className="landing-hero-copy">
             <span className="landing-eyebrow">
-              <FiShield /> Operational clarity for every crash
+              <FiShield /> Observability for the moments that matter
             </span>
             <h1 className="landing-title">
-              Catch it, understand it, <span>fix it</span> - all in one place
+              See the full story behind <span>every production issue.</span>
             </h1>
             <p className="landing-subtitle">
-              CrashLens brings error monitoring, performance tracing, logs,
-              uptime checks, and dashboards into a single triage surface -
-              so your team spends less time hunting across tools and more
-              time shipping the fix.
+              CrashLens brings errors, traces, logs, and uptime into one
+              issue-focused workspace, so engineers can move from alert to
+              root cause without switching tools.
             </p>
             <div className="landing-cta-row">
               <Link className="primary-button" to={ctaTo}>
@@ -172,9 +139,9 @@ export function LandingPage() {
               {!isAuthenticated && <DemoLoginButton />}
             </div>
             <div className="landing-trust-row" aria-label="Getting started benefits">
-              <span><FiCheckCircle /> One SDK install</span>
+              <span><FiCheckCircle /> Simple SDK setup</span>
               <span><FiCheckCircle /> No credit card</span>
-              <span><FiCheckCircle /> Demo account, no sign-up</span>
+              <span><FiCheckCircle /> Demo, no sign-up</span>
             </div>
           </div>
 
@@ -195,100 +162,103 @@ export function LandingPage() {
         </div>
       </section>
 
-      <section className="landing-stats" aria-label="CrashLens at a glance">
-        {STATS.map((stat, index) => (
-          <div className="landing-stat landing-reveal" key={stat.label}>
-            <span className="landing-stat-index">0{index + 1}</span>
-            <div className="landing-stat-value"><strong>{stat.value}</strong></div>
-            <span className="landing-stat-label">{stat.label}</span>
-          </div>
-        ))}
+      <section className="landing-signal-strip" aria-label="Signals unified by CrashLens">
+        <div className="landing-signal-strip-inner">
+          <span className="landing-signal-intro">One workspace for</span>
+          <ul className="landing-signal-list">
+            {SIGNALS.map((signal) => (
+              <li key={signal.label}>
+                <signal.icon aria-hidden="true" />
+                <span>{signal.label}</span>
+              </li>
+            ))}
+          </ul>
+          <span className="landing-signal-outcome">One prioritized issue queue</span>
+        </div>
       </section>
 
-      <section className="landing-pipeline-section">
+      <section
+        aria-labelledby="landing-workflow-title"
+        className="landing-pipeline-section"
+        id="workflow"
+      >
         <div className="landing-flow-section-header landing-reveal">
-          <span className="landing-flow-eyebrow">How it works</span>
-          <h2 className="landing-flow-title">
-            From first error to shipped fix
+          <span className="landing-flow-eyebrow">From signal to action</span>
+          <h2 className="landing-flow-title" id="landing-workflow-title">
+            A clearer next step when production breaks.
           </h2>
           <p className="landing-flow-description">
-            Three steps, no glue code between them.
+            Each event arrives with the context engineers need to investigate
+            what happened and decide what to do next.
           </p>
         </div>
-        <div className="landing-pipeline">
-          {PIPELINE.map((step, index) => (
-            <div className="landing-pipeline-step landing-reveal" key={step.title}>
+        <ol className="landing-pipeline">
+          {PIPELINE.map((step) => (
+            <li className="landing-pipeline-step landing-reveal" key={step.title}>
               <div className="landing-pipeline-card-top">
                 <span className="landing-pipeline-icon"><step.icon /></span>
-                <span className="landing-pipeline-number">0{index + 1}</span>
+                <span className="landing-pipeline-label">{step.label}</span>
               </div>
               <div className="landing-pipeline-copy">
                 <h3>{step.title}</h3>
                 <p>{step.description}</p>
               </div>
-              {index < PIPELINE.length - 1 && (
-                <span className="landing-pipeline-connector" aria-hidden="true" />
-              )}
-            </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section
+        aria-labelledby="landing-capabilities-title"
+        className="landing-capabilities-section"
+        id="capabilities"
+      >
+        <div className="landing-flow-section-header landing-reveal">
+          <span className="landing-flow-eyebrow">Built for investigation</span>
+          <h2 className="landing-flow-title" id="landing-capabilities-title">
+            The details you need, where you need them.
+          </h2>
+          <p className="landing-flow-description">
+            Follow an issue across the signals that explain its impact, without
+            piecing the story together by hand.
+          </p>
+        </div>
+        <div className="landing-capability-grid">
+          {CAPABILITIES.map((capability) => (
+            <article className="landing-capability landing-reveal" key={capability.title}>
+              <span className="landing-capability-icon">
+                <capability.icon aria-hidden="true" />
+              </span>
+              <div className="landing-capability-copy">
+                <h3>{capability.title}</h3>
+                <p>{capability.description}</p>
+                <span>{capability.outcome}</span>
+              </div>
+            </article>
           ))}
         </div>
       </section>
 
-      {FLOW.map((group, groupIndex) => (
-        <section className={`landing-flow landing-flow-${group.key}`} key={group.key}>
-          <div className="landing-flow-shell">
-            <div className="landing-flow-section-header landing-reveal">
-              <span className="landing-flow-number">0{groupIndex + 1}</span>
-              <span className="landing-flow-eyebrow">{group.eyebrow}</span>
-              <h2 className="landing-flow-title">{group.title}</h2>
-              <p className="landing-flow-description">{group.description}</p>
-            </div>
-            <div className="landing-feature-grid">
-              {group.features.map((feature) => (
-                <article
-                  className={`landing-feature-card landing-reveal${
-                    feature.upcoming ? " is-upcoming" : ""
-                  }`}
-                  key={feature.title}
-                >
-                  <div className="landing-feature-card-header">
-                    <span className="landing-feature-icon"><feature.icon /></span>
-                    {feature.upcoming && (
-                      <span className="landing-upcoming-badge">Upcoming</span>
-                    )}
-                  </div>
-                  <div className="landing-feature-card-copy">
-                    <h3>{feature.title}</h3>
-                    <p>{feature.description}</p>
-                  </div>
-                  <span className="landing-feature-line" aria-hidden="true" />
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-      ))}
-
-      <section className="landing-footer-cta landing-reveal">
-        <h2 className="landing-flow-title">
-          Bring your errors, traces, and logs into one place
-        </h2>
-        <p className="landing-flow-description">
-          Create an organization and start ingesting events in minutes.
-        </p>
+      <section
+        aria-labelledby="landing-footer-cta-title"
+        className="landing-footer-cta landing-reveal"
+      >
+        <div className="landing-footer-cta-copy">
+          <span className="landing-flow-eyebrow">A better incident workflow</span>
+          <h2 className="landing-flow-title" id="landing-footer-cta-title">
+            Spend less time rebuilding the incident story.
+          </h2>
+          <p className="landing-flow-description">
+            Start monitoring errors, traces, logs, and uptime in one shared workspace.
+          </p>
+        </div>
         <Link className="primary-button" to={ctaTo}>
           {ctaLabel}
           <FiArrowRight />
         </Link>
       </section>
 
-      <footer className="landing-footer">
-        <span>© {new Date().getFullYear()} CrashLens</span>
-        <span className="landing-nav-brand">
-          <FiBell />
-          Built for teams that ship often
-        </span>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
