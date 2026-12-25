@@ -93,6 +93,12 @@ describe("EngineeringPage", () => {
     renderEngineeringPage();
 
     expect(
+      screen.getByTitle("CrashLens engineering demo"),
+    ).toHaveAttribute(
+      "src",
+      "https://drive.google.com/file/d/1DB5bKsM9FHf403SGB3jhtedCxcbz1oLI/preview",
+    );
+    expect(
       screen.getByRole("heading", { name: "Key features" }),
     ).toBeInTheDocument();
     expect(

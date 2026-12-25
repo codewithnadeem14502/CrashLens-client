@@ -43,32 +43,20 @@ export function IntroSection() {
           </div>
         </div>
 
-        <div
-          className="engineering-terminal"
-          role="group"
-          aria-label="Example ingestion request and response"
-        >
-          <div className="engineering-terminal-header">
-            <span>EVENT INGESTION</span>
-            <span className="engineering-terminal-protocol">HTTP</span>
+        <div className="engineering-video-wrap">
+          <div className="engineering-video-frame">
+            <iframe
+              src="https://drive.google.com/file/d/1DB5bKsM9FHf403SGB3jhtedCxcbz1oLI/preview"
+              title="CrashLens engineering demo"
+              allow="autoplay; encrypted-media; picture-in-picture"
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
           </div>
-          <div className="engineering-terminal-body">
-            <p className="engineering-terminal-request">
-              <span>POST</span> /v1/events
-            </p>
-            <div className="engineering-terminal-response">
-              <strong>202</strong>
-              <span>
-                Accepted
-                <small>acknowledged immediately</small>
-              </span>
-            </div>
-            <div className="engineering-terminal-pipeline">
-              <code>event.ingested</code>
-              <span aria-hidden="true">→</span>
-              <code>issue grouped</code>
-            </div>
-          </div>
+          <p className="engineering-video-caption">
+            CrashLens in action <span>·</span> Product walkthrough
+          </p>
         </div>
       </section>
 
